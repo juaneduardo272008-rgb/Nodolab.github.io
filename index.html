@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plataforma educativa interactiva para simulación de estructuras de datos: árboles binarios, BST, AVL, Heap y grafos">
+    <title>Estructuras — Plataforma de Simulación Interactiva</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="12" y1="8" x2="5" y2="16"/><line x1="12" y1="8" x2="19" y2="16"/></svg>
+        </div>
+        <div>
+            <div class="sidebar-title">Estructuras</div>
+            <div class="sidebar-subtitle">Simuladores</div>
+        </div>
+    </div>
+    <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="inicio" onclick="navigateTo('inicio')">
+            <span class="nav-icon">🏠</span> Inicio
+        </button>
+        <button class="nav-item" data-page="aprender" onclick="navigateTo('aprender')">
+            <span class="nav-icon">📚</span> Aprender
+        </button>
+        <button class="nav-item" data-page="simuladores" onclick="navigateTo('simuladores')">
+            <span class="nav-icon">🔬</span> Simuladores
+        </button>
+        <button class="nav-item" data-page="algoritmos" onclick="navigateTo('algoritmos')">
+            <span class="nav-icon">⚡</span> Algoritmos
+        </button>
+        <button class="nav-item" data-page="acerca" onclick="navigateTo('acerca')">
+            <span class="nav-icon">ℹ️</span> Acerca de
+        </button>
+    </nav>
+    <div class="sidebar-footer">
+        <button class="theme-toggle" onclick="toggleTheme()">
+            <span id="themeIcon">☀️</span>
+            <span id="themeLabel">Modo claro</span>
+        </button>
+    </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main-content">
+
+    <!-- ==================== INICIO ==================== -->
+    <div class="page-content active" id="page-inicio">
+        <div class="page-hero">
+            <h1>Estructuras de Datos<br>Interactivas</h1>
+            <p>Aprende y visualiza árboles binarios, BST, AVL, Heap y grafos con simulaciones reales implementadas en Java. Cada operación ejecuta código real — no son dibujos estáticos.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-violet" onclick="navigateTo('simuladores')">🔬 Ir a Simuladores</button>
+                <button class="btn btn-outline" onclick="navigateTo('aprender')">📚 Aprender</button>
+            </div>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="fc-icon violet">🌳</div>
+                <h3>Árboles</h3>
+                <p>Binario, BST, AVL y Heap con inserción, eliminación, búsqueda y recorridos interactivos.</p>
+            </div>
+            <div class="feature-card">
+                <div class="fc-icon blue">🔗</div>
+                <h3>Grafos</h3>
+                <p>Dirigidos y no dirigidos con BFS, DFS, aristas ponderadas y drag & drop de nodos.</p>
+            </div>
+            <div class="feature-card">
+                <div class="fc-icon green">⚡</div>
+                <h3>Java Real</h3>
+                <p>Toda la lógica está en Java con POO, encapsulamiento y estructuras de datos reales.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== APRENDER ==================== -->
+    <div class="page-content" id="page-aprender">
+        <div class="page-hero" style="padding-bottom:20px">
+            <h1>Módulo Educativo</h1>
+            <p>Conceptos fundamentales de estructuras de datos</p>
+        </div>
+        <div class="features-grid" style="max-width:1000px">
+            <div class="feature-card"><div class="fc-icon violet">🌲</div><h3>Árbol Binario</h3><p>Estructura jerárquica donde cada nodo tiene máximo dos hijos. La inserción se hace por niveles.</p></div>
+            <div class="feature-card"><div class="fc-icon blue">🔍</div><h3>Árbol BST</h3><p>Árbol binario de búsqueda: izquierda menores, derecha mayores. Permite búsqueda eficiente O(log n).</p></div>
+            <div class="feature-card"><div class="fc-icon green">⚖️</div><h3>Árbol AVL</h3><p>BST auto-balanceado con rotaciones (LL, RR, LR, RL). Garantiza O(log n) en todas las operaciones.</p></div>
+            <div class="feature-card"><div class="fc-icon violet">📊</div><h3>Heap</h3><p>Árbol binario completo donde el padre es siempre menor (Min) o mayor (Max) que sus hijos.</p></div>
+            <div class="feature-card"><div class="fc-icon blue">🔗</div><h3>Grafos</h3><p>Nodos conectados por aristas. Pueden ser dirigidos o no dirigidos, con pesos opcionales.</p></div>
+            <div class="feature-card"><div class="fc-icon green">🔄</div><h3>Recorridos</h3><p>Preorden, Inorden, Postorden para árboles. BFS y DFS para grafos y árboles.</p></div>
+        </div>
+    </div>
+
+    <!-- ==================== ALGORITMOS ==================== -->
+    <div class="page-content" id="page-algoritmos">
+        <div class="page-hero" style="padding-bottom:20px">
+            <h1>Algoritmos</h1>
+            <p>Recorridos y algoritmos implementados en Java</p>
+        </div>
+        <div class="features-grid" style="max-width:1000px">
+            <div class="feature-card"><div class="fc-icon violet">1️⃣</div><h3>Preorden (NLR)</h3><p>Visita: Raíz → Izquierda → Derecha. Útil para copiar árboles y expresiones prefijas.</p></div>
+            <div class="feature-card"><div class="fc-icon blue">2️⃣</div><h3>Inorden (LNR)</h3><p>Visita: Izquierda → Raíz → Derecha. En BST produce valores ordenados ascendentemente.</p></div>
+            <div class="feature-card"><div class="fc-icon green">3️⃣</div><h3>Postorden (LRN)</h3><p>Visita: Izquierda → Derecha → Raíz. Útil para liberar memoria y evaluar expresiones.</p></div>
+            <div class="feature-card"><div class="fc-icon violet">📶</div><h3>Por Niveles</h3><p>Recorre nivel por nivel usando una cola (Queue). También conocido como BFS en árboles.</p></div>
+            <div class="feature-card"><div class="fc-icon blue">🌊</div><h3>BFS</h3><p>Breadth-First Search: explora todos los vecinos antes de pasar al siguiente nivel. Usa Queue.</p></div>
+            <div class="feature-card"><div class="fc-icon green">🏔️</div><h3>DFS</h3><p>Depth-First Search: explora en profundidad antes de retroceder. Usa recursión o Stack.</p></div>
+        </div>
+    </div>
+
+    <!-- ==================== ACERCA DE ==================== -->
+    <div class="page-content" id="page-acerca">
+        <div class="page-hero">
+            <h1>Acerca de</h1>
+            <p>Plataforma educativa interactiva de estructuras de datos. Interfaz web HTML/CSS/JS conectada a un backend Java con lógica real de estructuras de datos usando POO, encapsulamiento y modularidad.</p>
+            <div style="margin-top:24px;text-align:left;max-width:500px;margin-left:auto;margin-right:auto">
+                <div class="info-panel">
+                    <h3>📋 Tecnologías</h3>
+                    <div class="info-row"><span class="info-label">Frontend</span><span class="info-value">HTML, CSS, JavaScript</span></div>
+                    <div class="info-row"><span class="info-label">Backend</span><span class="info-value">Java (HttpServer)</span></div>
+                    <div class="info-row"><span class="info-label">Comunicación</span><span class="info-value">REST API (JSON)</span></div>
+                    <div class="info-row"><span class="info-label">Visualización</span><span class="info-value">Canvas HTML5</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SIMULADORES ==================== -->
+    <div class="simulator-wrapper" id="page-simuladores">
+
+        <!-- TOP HEADER -->
+        <div class="top-header">
+            <div class="top-header-left">
+                <h1>Simuladores</h1>
+                <p>Interactúa con estructuras de datos</p>
+            </div>
+            <div class="top-header-right">
+                <select class="structure-selector" id="structureSelector" onchange="switchStructure(this.value)">
+                    <option value="binarytree">🌳 Árbol Binario</option>
+                    <option value="bst" selected>🔍 Árbol Binario de Búsqueda</option>
+                    <option value="avl">⚖️ Árbol AVL</option>
+                    <option value="heap">📊 Heap</option>
+                    <option value="graph-undirected">🔗 Grafo No Dirigido</option>
+                    <option value="graph-directed">➡️ Grafo Dirigido</option>
+                </select>
+                <button class="btn-reset" onclick="resetStructure()">🔄 Reiniciar</button>
+            </div>
+        </div>
+
+        <!-- SIMULATOR LAYOUT -->
+        <div class="simulator-layout">
+
+            <!-- LEFT PANEL -->
+            <div class="left-panel">
+                <div class="panel-tabs">
+                    <button class="panel-tab active" onclick="switchPanelTab('actions',this)">Acciones</button>
+                    <button class="panel-tab" onclick="switchPanelTab('traversals',this)">Recorridos</button>
+                </div>
+                <div class="panel-content">
+
+                    <!-- ACTIONS SECTION -->
+                    <div class="panel-section active" id="panel-actions">
+                        <div class="status-indicator" id="statusBar">
+                            <span class="status-dot"></span>
+                            <span id="statusText">Conectando...</span>
+                        </div>
+
+                        <!-- Tree Actions (shown for tree structures) -->
+                        <div id="treeActions">
+                            <div class="action-card">
+                                <div class="action-card-header"><span class="icon">➕</span> Insertar nodo</div>
+                                <div class="input-row">
+                                    <input type="number" class="input-field" id="nodeValueInput" placeholder="Valor del nodo" onkeydown="if(event.key==='Enter')doInsert()">
+                                    <button class="btn btn-violet" onclick="doInsert()">Insertar</button>
+                                </div>
+                            </div>
+                            <div class="action-card">
+                                <div class="action-card-header"><span class="icon">🗑️</span> Eliminar nodo</div>
+                                <div class="input-row">
+                                    <input type="number" class="input-field" id="deleteValueInput" placeholder="Valor del nodo" onkeydown="if(event.key==='Enter')doDelete()">
+                                    <button class="btn btn-red" onclick="doDelete()">Eliminar</button>
+                                </div>
+                            </div>
+                            <div class="action-card">
+                                <div class="action-card-header"><span class="icon">🔍</span> Buscar nodo</div>
+                                <div class="input-row">
+                                    <input type="number" class="input-field" id="searchValueInput" placeholder="Valor del nodo" onkeydown="if(event.key==='Enter')doSearch()">
+                                    <button class="btn btn-blue" onclick="doSearch()">Buscar</button>
+                                </div>
+                            </div>
+                            <!-- Heap specific: Extract -->
+                            <div class="action-card" id="heapExtractCard" style="display:none">
+                                <div class="action-card-header"><span class="icon">📤</span> Extraer raíz</div>
+                                <button class="btn btn-violet btn-full" onclick="doHeapExtract()">Extraer Min/Max</button>
+                                <div style="margin-top:8px">
+                                    <label style="font-size:0.75rem;color:var(--text-muted)">Tipo:</label>
+                                    <select class="input-field" id="heapTypeSelect" onchange="switchHeapType(this.value)" style="margin-top:4px;width:100%">
+                                        <option value="true">Min-Heap</option>
+                                        <option value="false">Max-Heap</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Graph Actions (shown for graph structures) -->
+                        <div id="graphActions" style="display:none">
+                            <div class="action-card">
+                                <div class="action-card-header"><span class="icon">➕</span> Agregar nodo</div>
+                                <div class="input-row">
+                                    <input type="text" class="input-field" id="graphNodeInput" placeholder="Etiqueta (ej: A)" onkeydown="if(event.key==='Enter')doGraphAddNode()">
+                                    <button class="btn btn-violet" onclick="doGraphAddNode()">Agregar</button>
+                                </div>
+                                <div class="node-chips" id="nodeChips"></div>
+                            </div>
+                            <div class="action-card">
+                                <div class="action-card-header"><span class="icon">🔗</span> Agregar arista</div>
+                                <div class="input-row">
+                                    <select class="input-field" id="edgeFrom" style="flex:1"><option value="">De...</option></select>
+                                    <select class="input-field" id="edgeTo" style="flex:1"><option value="">A...</option></select>
+                                </div>
+                                <div class="input-row" style="margin-top:6px">
+                                    <input type="number" class="input-field" id="edgeWeight" placeholder="Peso" value="1" style="flex:1">
+                                    <button class="btn btn-violet" onclick="doGraphAddEdge()">Agregar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-outline btn-full btn-sm" style="margin-top:6px" onclick="doClear()">🗑️ Limpiar estructura</button>
+
+                        <!-- Info -->
+                        <div class="info-panel" style="margin-top:10px">
+                            <h3>📊 Información</h3>
+                            <div class="info-row"><span class="info-label">Nodos totales</span><span class="info-value" id="infoNodes">0</span></div>
+                            <div class="info-row"><span class="info-label">Altura</span><span class="info-value" id="infoHeight">-1</span></div>
+                            <div class="info-row"><span class="info-label">Tipo</span><span class="info-value" id="infoType">—</span></div>
+                            <div class="info-row"><span class="info-label">Última acción</span><span class="info-value" id="infoLastAction">—</span></div>
+                        </div>
+
+                        <div class="speed-control">
+                            <label>Velocidad:</label>
+                            <input type="range" class="speed-slider" id="speedSlider" min="100" max="2000" value="500">
+                        </div>
+                    </div>
+
+                    <!-- TRAVERSALS SECTION -->
+                    <div class="panel-section" id="panel-traversals">
+                        <div id="treeTraversals">
+                            <div class="action-card">
+                                <div class="action-card-header"><span class="icon">🔄</span> Recorridos de Árbol</div>
+                                <div class="traversal-grid">
+                                    <button class="traversal-btn" onclick="doTraversal('preorder')">Preorden</button>
+                                    <button class="traversal-btn" onclick="doTraversal('inorder')">Inorden</button>
+                                    <button class="traversal-btn" onclick="doTraversal('postorder')">Postorden</button>
+                                    <button class="traversal-btn" onclick="doTraversal('levelorder')">Por niveles</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="graphTraversals" style="display:none">
+                            <div class="action-card">
+                                <div class="action-card-header"><span class="icon">🔄</span> Algoritmos de Grafo</div>
+                                <div class="input-row" style="margin-bottom:8px">
+                                    <select class="input-field" id="graphStartNode" style="flex:1"><option value="">Nodo inicio...</option></select>
+                                </div>
+                                <div class="traversal-grid">
+                                    <button class="traversal-btn" onclick="doGraphAlgorithm('bfs')">BFS</button>
+                                    <button class="traversal-btn" onclick="doGraphAlgorithm('dfs')">DFS</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="traversal-result" id="traversalResult"></div>
+
+                        <div class="action-card" style="margin-top:10px">
+                            <div class="action-card-header"><span class="icon">📋</span> Log</div>
+                            <div class="log-panel" id="logPanel"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CANVAS AREA -->
+            <div class="canvas-area">
+                <div class="canvas-toolbar">
+                    <button class="toolbar-btn" onclick="zoomOut()" title="Alejar">−</button>
+                    <span class="zoom-label" id="zoomLabel">100%</span>
+                    <button class="toolbar-btn" onclick="zoomIn()" title="Acercar">+</button>
+                    <button class="toolbar-btn" onclick="zoomReset()" title="Pantalla completa">⛶</button>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="mainCanvas"></canvas>
+                    <div class="canvas-placeholder" id="canvasPlaceholder">
+                        <div class="ph-icon">🌳</div>
+                        <p>Inserta un nodo para comenzar</p>
+                    </div>
+                </div>
+                <div class="canvas-legend">
+                    <div class="legend-item"><span class="legend-dot root"></span> Raíz</div>
+                    <div class="legend-item"><span class="legend-dot internal"></span> Nodo interno</div>
+                    <div class="legend-item"><span class="legend-dot leaf"></span> Hoja</div>
+                    <div class="legend-item"><span class="legend-dot selected"></span> Seleccionado</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/visualizers/TreeVisualizer.js"></script>
+<script src="js/visualizers/GraphVisualizer.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
