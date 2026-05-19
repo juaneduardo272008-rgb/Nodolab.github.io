@@ -25,20 +25,8 @@
         </div>
     </div>
     <nav class="sidebar-nav">
-        <button class="nav-item active" data-page="inicio" onclick="navigateTo('inicio')">
-            <span class="nav-icon">🏠</span> Inicio
-        </button>
-        <button class="nav-item" data-page="aprender" onclick="navigateTo('aprender')">
-            <span class="nav-icon">📚</span> Aprender
-        </button>
-        <button class="nav-item" data-page="simuladores" onclick="navigateTo('simuladores')">
+        <button class="nav-item active" data-page="simuladores" onclick="navigateTo('simuladores')">
             <span class="nav-icon">🔬</span> Simuladores
-        </button>
-        <button class="nav-item" data-page="algoritmos" onclick="navigateTo('algoritmos')">
-            <span class="nav-icon">⚡</span> Algoritmos
-        </button>
-        <button class="nav-item" data-page="acerca" onclick="navigateTo('acerca')">
-            <span class="nav-icon">ℹ️</span> Acerca de
         </button>
     </nav>
     <div class="sidebar-footer">
@@ -51,84 +39,6 @@
 
 <!-- MAIN -->
 <main class="main-content">
-
-    <!-- ==================== INICIO ==================== -->
-    <div class="page-content active" id="page-inicio">
-        <div class="page-hero">
-            <h1>Estructuras de Datos<br>Interactivas</h1>
-            <p>Aprende y visualiza árboles binarios, BST, AVL, Heap y grafos con simulaciones reales implementadas en Java. Cada operación ejecuta código real — no son dibujos estáticos.</p>
-            <div class="hero-buttons">
-                <button class="btn btn-violet" onclick="navigateTo('simuladores')">🔬 Ir a Simuladores</button>
-                <button class="btn btn-outline" onclick="navigateTo('aprender')">📚 Aprender</button>
-            </div>
-        </div>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="fc-icon violet">🌳</div>
-                <h3>Árboles</h3>
-                <p>Binario, BST, AVL y Heap con inserción, eliminación, búsqueda y recorridos interactivos.</p>
-            </div>
-            <div class="feature-card">
-                <div class="fc-icon blue">🔗</div>
-                <h3>Grafos</h3>
-                <p>Dirigidos y no dirigidos con BFS, DFS, aristas ponderadas y drag & drop de nodos.</p>
-            </div>
-            <div class="feature-card">
-                <div class="fc-icon green">⚡</div>
-                <h3>Java Real</h3>
-                <p>Toda la lógica está en Java con POO, encapsulamiento y estructuras de datos reales.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== APRENDER ==================== -->
-    <div class="page-content" id="page-aprender">
-        <div class="page-hero" style="padding-bottom:20px">
-            <h1>Módulo Educativo</h1>
-            <p>Conceptos fundamentales de estructuras de datos</p>
-        </div>
-        <div class="features-grid" style="max-width:1000px">
-            <div class="feature-card"><div class="fc-icon violet">🌲</div><h3>Árbol Binario</h3><p>Estructura jerárquica donde cada nodo tiene máximo dos hijos. La inserción se hace por niveles.</p></div>
-            <div class="feature-card"><div class="fc-icon blue">🔍</div><h3>Árbol BST</h3><p>Árbol binario de búsqueda: izquierda menores, derecha mayores. Permite búsqueda eficiente O(log n).</p></div>
-            <div class="feature-card"><div class="fc-icon green">⚖️</div><h3>Árbol AVL</h3><p>BST auto-balanceado con rotaciones (LL, RR, LR, RL). Garantiza O(log n) en todas las operaciones.</p></div>
-            <div class="feature-card"><div class="fc-icon violet">📊</div><h3>Heap</h3><p>Árbol binario completo donde el padre es siempre menor (Min) o mayor (Max) que sus hijos.</p></div>
-            <div class="feature-card"><div class="fc-icon blue">🔗</div><h3>Grafos</h3><p>Nodos conectados por aristas. Pueden ser dirigidos o no dirigidos, con pesos opcionales.</p></div>
-            <div class="feature-card"><div class="fc-icon green">🔄</div><h3>Recorridos</h3><p>Preorden, Inorden, Postorden para árboles. BFS y DFS para grafos y árboles.</p></div>
-        </div>
-    </div>
-
-    <!-- ==================== ALGORITMOS ==================== -->
-    <div class="page-content" id="page-algoritmos">
-        <div class="page-hero" style="padding-bottom:20px">
-            <h1>Algoritmos</h1>
-            <p>Recorridos y algoritmos implementados en Java</p>
-        </div>
-        <div class="features-grid" style="max-width:1000px">
-            <div class="feature-card"><div class="fc-icon violet">1️⃣</div><h3>Preorden (NLR)</h3><p>Visita: Raíz → Izquierda → Derecha. Útil para copiar árboles y expresiones prefijas.</p></div>
-            <div class="feature-card"><div class="fc-icon blue">2️⃣</div><h3>Inorden (LNR)</h3><p>Visita: Izquierda → Raíz → Derecha. En BST produce valores ordenados ascendentemente.</p></div>
-            <div class="feature-card"><div class="fc-icon green">3️⃣</div><h3>Postorden (LRN)</h3><p>Visita: Izquierda → Derecha → Raíz. Útil para liberar memoria y evaluar expresiones.</p></div>
-            <div class="feature-card"><div class="fc-icon violet">📶</div><h3>Por Niveles</h3><p>Recorre nivel por nivel usando una cola (Queue). También conocido como BFS en árboles.</p></div>
-            <div class="feature-card"><div class="fc-icon blue">🌊</div><h3>BFS</h3><p>Breadth-First Search: explora todos los vecinos antes de pasar al siguiente nivel. Usa Queue.</p></div>
-            <div class="feature-card"><div class="fc-icon green">🏔️</div><h3>DFS</h3><p>Depth-First Search: explora en profundidad antes de retroceder. Usa recursión o Stack.</p></div>
-        </div>
-    </div>
-
-    <!-- ==================== ACERCA DE ==================== -->
-    <div class="page-content" id="page-acerca">
-        <div class="page-hero">
-            <h1>Acerca de</h1>
-            <p>Plataforma educativa interactiva de estructuras de datos. Interfaz web HTML/CSS/JS conectada a un backend Java con lógica real de estructuras de datos usando POO, encapsulamiento y modularidad.</p>
-            <div style="margin-top:24px;text-align:left;max-width:500px;margin-left:auto;margin-right:auto">
-                <div class="info-panel">
-                    <h3>📋 Tecnologías</h3>
-                    <div class="info-row"><span class="info-label">Frontend</span><span class="info-value">HTML, CSS, JavaScript</span></div>
-                    <div class="info-row"><span class="info-label">Backend</span><span class="info-value">Java (HttpServer)</span></div>
-                    <div class="info-row"><span class="info-label">Comunicación</span><span class="info-value">REST API (JSON)</span></div>
-                    <div class="info-row"><span class="info-label">Visualización</span><span class="info-value">Canvas HTML5</span></div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- ==================== SIMULADORES ==================== -->
     <div class="simulator-wrapper" id="page-simuladores">
